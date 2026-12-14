@@ -34,27 +34,31 @@ object CreateAnAccount extends BasePage {
     fluentWait.until(ExpectedConditions.urlContains(url))
   }
 
-  def chooseCreateAnAccount(): Unit = {
+  def chooseCreateAnAccount(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     val createAnAccountButton: By = By.id("value_0")
     selectCheckbox(createAnAccountButton)
     click(continueButton)
   }
 
-  def addAName(): Unit = {
+  def addAName(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     val accountNameInput: By = By.id("value")
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(accountNameInput))
     sendKeys(accountNameInput, "Persons Name")
     click(continueButton)
   }
 
-  def addAnEmail(): Unit = {
+  def addAnEmail(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     val accountEmailInput: By = By.id("value")
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(accountEmailInput))
     sendKeys(accountEmailInput, "PersonsEmail")
     click(continueButton)
   }
 
-  def selectALocation(): Unit = {
+  def selectALocation(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     val locationNameInput: By = By.id("value")
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(locationNameInput))
     sendKeys(locationNameInput, "Germany")
@@ -77,7 +81,8 @@ object CreateAnAccount extends BasePage {
     click(continueButton)
   }
 
-  def addNationality(): Unit = {
+  def addNationality(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     fluentWait.until(ExpectedConditions.presenceOfElementLocated(By.id("value_0")))
     fluentWait.until(ExpectedConditions.presenceOfElementLocated(By.id("value_1")))
     selectCheckbox(By.id("value_0"))
@@ -85,7 +90,8 @@ object CreateAnAccount extends BasePage {
     click(continueButton)
   }
 
-  def uploadID(): Unit = {
+  def uploadID(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     val resource = Option(getClass.getResource("/images/TestImage.png"))
       .getOrElse(
         throw new IllegalStateException(
@@ -119,14 +125,16 @@ object CreateAnAccount extends BasePage {
       .click()
   }
 
-  def chooseLikeAPet(): Unit = {
+  def chooseLikeAPet(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     val likeAPetOption: By = By.id("value_0")
     fluentWait.until(ExpectedConditions.presenceOfElementLocated(likeAPetOption))
     click(likeAPetOption)
     click(continueButton)
   }
 
-  def confirmAnswers(): Unit = {
+  def confirmAnswers(verifyUrl: String): Unit = {
+    fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
     fluentWait.until(ExpectedConditions.presenceOfElementLocated(confirmAnswersButton))
     fluentWait.until(ExpectedConditions.elementToBeClickable(confirmAnswersButton))
     click(confirmAnswersButton)
