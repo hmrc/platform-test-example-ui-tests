@@ -59,6 +59,7 @@ class RequestAPetSpec extends BaseSpec {
 
       When("I submit a request for a cat")
       RequestAPet.confirmPageUrl("whatPetLookingFor")
+      info(s"Current page URL is: ${RequestAPet.currentPageUrl}")
       RequestAPet.chooseCat()
       RequestAPet.confirmPageUrl("willPetBeAroundChildren")
       RequestAPet.itWillBeAroundChildren()

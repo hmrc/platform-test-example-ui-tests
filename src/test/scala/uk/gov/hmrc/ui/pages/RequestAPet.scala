@@ -115,9 +115,8 @@ object RequestAPet extends BasePage {
 
   val successful: String = "Pet requested"
 
-  def confirmPageUrl(verifyUrl: String): Unit = {
+  def confirmPageUrl(verifyUrl: String): Unit =
     fluentWait.until(ExpectedConditions.urlContains(verifyUrl))
-    println(s"Current URL: $getCurrentUrl , Current Title: $getTitle")
-  }
 
+  def currentPageUrl: String = getCurrentUrl
 }
